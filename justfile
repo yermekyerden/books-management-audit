@@ -2,6 +2,8 @@ export AWS_PROFILE := env_var_or_default("AWS_PROFILE", "sunrise-sprint")
 export AWS_REGION := env_var_or_default("AWS_REGION", "ap-southeast-2")
 export AWS_PAGER := ""
 
+project := "src/BooksManagement.Audit"
+
 default:
     @just --list
 
@@ -37,3 +39,14 @@ clean:
 # Authenticate with AWS
 login:
     aws login
+
+# Build the Lambda deployment package
+package:
+    mkdir -p artifacts
+    dotnet lambda package \
+        --project-location {{ project }} \
+        --configuration Release \
+        --framework net10.0 \
+        --function-architecture x86_64 \
+        --output-package "{{ invocation_directory() }}/artifacts/audit.zip" \
+        --disable-interactive true
