@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BooksManagement.Audit/BooksManagement.Audit.csproj" />
+  </Folder>
+</Solution>

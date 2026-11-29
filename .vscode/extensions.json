@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "ms-dotnettools.csharp",
+    "csharpier.csharpier-vscode",
+    "esbenp.prettier-vscode",
+    "nefrob.vscode-just-syntax"
+  ]
+}
