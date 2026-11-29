@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/BooksManagement.Audit/BooksManagement.Audit.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BooksManagement.Audit.UnitTests/BooksManagement.Audit.UnitTests.csproj" />
+  </Folder>
 </Solution>
