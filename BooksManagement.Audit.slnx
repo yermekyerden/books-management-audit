@@ -1,8 +1,10 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/BooksManagement.Audit/BooksManagement.Audit.csproj" />
+    <Project Path="src/BooksManagement.Audit.Publisher/BooksManagement.Audit.Publisher.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/BooksManagement.Audit.UnitTests/BooksManagement.Audit.UnitTests.csproj" />
+    <Project Path="tests/BooksManagement.Audit.Publisher.UnitTests/BooksManagement.Audit.Publisher.UnitTests.csproj" />
   </Folder>
 </Solution>
