@@ -58,6 +58,7 @@ package component="audit":
         --configuration Release \
         --framework net10.0 \
         --function-architecture x86_64 \
+        --msbuild-parameters "/p:RestoreLockedMode=true" \
         --output-package "$PWD/artifacts/$component.zip" \
         --disable-interactive true
 
