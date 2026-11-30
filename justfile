@@ -2,8 +2,6 @@ export AWS_PROFILE := env_var_or_default("AWS_PROFILE", "sunrise-sprint")
 export AWS_REGION := env_var_or_default("AWS_REGION", "ap-southeast-2")
 export AWS_PAGER := ""
 
-project := "src/BooksManagement.Audit"
-
 default:
     @just --list
 
@@ -40,13 +38,35 @@ clean:
 login:
     aws login
 
-# Build the Lambda deployment package
-package:
+# Build one Lambda deployment package
+package component="audit":
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    component="{{ component }}"
+
+    case "$component" in
+        audit) project="src/BooksManagement.Audit" ;;
+        publisher) project="src/BooksManagement.Audit.Publisher" ;;
+        *) echo "Unknown component: $component" >&2; exit 1 ;;
+    esac
+
     mkdir -p artifacts
+
     dotnet lambda package \
-        --project-location {{ project }} \
+        --project-location "$project" \
         --configuration Release \
         --framework net10.0 \
         --function-architecture x86_64 \
-        --output-package "{{ invocation_directory() }}/artifacts/audit.zip" \
+        --output-package "$PWD/artifacts/$component.zip" \
         --disable-interactive true
+
+# Build both Lambda packages
+package-all: (package "audit") (package "publisher")
+
+# Verify the solution using locked dependencies
+check:
+    dotnet restore --locked-mode
+    dotnet csharpier check .
+    dotnet build --no-restore
+    dotnet test --no-build
