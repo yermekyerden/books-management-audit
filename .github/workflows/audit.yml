@@ -171,7 +171,7 @@ jobs:
 
           echo "code_hash=$code_hash" >> "$GITHUB_OUTPUT"
 
-      - name: Publish Lambda version
+      - name: Publish and promote Lambda version
         shell: bash
         env:
           CODE_HASH: ${{ steps.update.outputs.code_hash }}
@@ -183,6 +183,21 @@ jobs:
             --output text)
 
           echo "Published Lambda version: $version"
+
+          alias=$(aws lambda get-alias \
+            --function-name "$AWS_LAMBDA_FUNCTION_NAME" \
+            --name live)
+
+          previous_version=$(jq -r '.FunctionVersion' <<< "$alias")
+          revision_id=$(jq -r '.RevisionId' <<< "$alias")
+
+          aws lambda update-alias \
+            --function-name "$AWS_LAMBDA_FUNCTION_NAME" \
+            --name live \
+            --function-version "$version" \
+            --revision-id "$revision_id"
+
+          echo "Promoted version $previous_version -> $version"
 
           echo "$AWS_LAMBDA_FUNCTION_NAME: version $version" \
             >> "$GITHUB_STEP_SUMMARY"
